@@ -70,7 +70,12 @@ DISTCLEANFILES = buildinfo.txt
 
 bin_SCRIPTS = curl-config
 
-SUBDIRS = lib docs src scripts
+#Start of 3ds branch modification.
+#SUBDIRS = lib docs src scripts
+
+#We only need library.
+SUBDIRS = lib
+#End of 3ds branch modification.
 DIST_SUBDIRS = $(SUBDIRS) tests projects include docs
 
 pkgconfigdir = $(libdir)/pkgconfig

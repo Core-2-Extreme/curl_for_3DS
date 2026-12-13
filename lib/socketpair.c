@@ -62,14 +62,18 @@ static int wakeup_pipe(curl_socket_t socks[2], bool nonblocking)
   if(pipe(socks))
     return -1;
 #ifdef HAVE_FCNTL
-  /* 3DS doesn't support F_SETFD.
+//Start of 3ds branch modification.
+#if 0
   if(fcntl(socks[0], F_SETFD, FD_CLOEXEC) ||
      fcntl(socks[1], F_SETFD, FD_CLOEXEC)) {
     sclose(socks[0]);
     sclose(socks[1]);
     socks[0] = socks[1] = CURL_SOCKET_BAD;
     return -1;
-  } */
+  }
+#endif
+  //3DS does support fcntl but doesn't support F_SETFD.
+//End of 3ds branch modification.
 #endif
   if(nonblocking) {
     if(curlx_nonblock(socks[0], TRUE) < 0 ||
@@ -163,8 +167,13 @@ static int wakeup_inet(curl_socket_t socks[2], bool nonblocking)
   memset(&a, 0, sizeof(a));
   a.inaddr.sin_family = AF_INET;
   a.inaddr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-  /* Port 0 can't be used on 3DS. */
+//Start of 3ds branch modification.
+#if 0
+  a.inaddr.sin_port = 0;
+#endif
+  //Port 0 can't be used on 3DS.
   a.inaddr.sin_port = 2;
+//End of 3ds branch modification.
 
   socks[0] = socks[1] = CURL_SOCKET_BAD;
 

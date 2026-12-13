@@ -164,7 +164,12 @@ static void h2_stream_ctx_free(struct h2_stream_ctx *stream)
   curlx_free(stream);
 }
 
+//Start of 3ds branch modification.
+#if 0
+static void h2_stream_hash_free(unsigned int id, void *stream)
+#endif
 static void h2_stream_hash_free(uint32_t id, void *stream)
+//End of 3ds branch modification.
 {
   (void)id;
   DEBUGASSERT(stream);

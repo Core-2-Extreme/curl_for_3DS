@@ -131,11 +131,15 @@ int Curl_getaddrinfo_ex(const char *nodename,
     if(!ai->ai_addr || !(ai->ai_addrlen > 0))
       continue;
 
-    /* We need to ignore this on 3DS since this error
-    check will be positive. */
+//Start of 3ds branch modification.
+#if 0
     /* ignore elements with bogus address size */
-    /* if((size_t)ai->ai_addrlen < ss_size)
-      continue; */
+    if((size_t)ai->ai_addrlen < ss_size)
+      continue;
+#endif
+    //On 3DS, sockaddr_in has IPv6 size, but ai_addrlen is IPv4 size,
+    //so we need to disable address size check on 3DS.
+//End of 3ds branch modification.
 
     ca = curlx_malloc(sizeof(struct Curl_addrinfo) + ss_size + namelen);
     if(!ca) {
